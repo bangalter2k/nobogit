@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conrado - Serviços Documentalistas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<style>
+/* Reset Básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f8f8f8;
+}
+
+/* Utilitários */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+section {
+    padding: 80px 0;
+}
+
+/* Cores do Tema */
+:root {
+    --primary-color: #007bff; /* Azul primário (Pode ser ajustado) */
+    --secondary-color: #0056b3; /* Azul escuro */
+    --accent-color: #28a745; /* Verde para destaque/sucesso */
+    --light-bg: #ffffff;
+    --dark-text: #333;
+    --light-text: #ffffff;
+}
+
+/* Cabeçalho */
+header {
+    background-color: var(--light-bg);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.logo {
+    color: var(--primary-color);
+    font-size: 1.8em;
+    font-weight: 700;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--dark-text);
+    padding: 10px 15px;
+    display: block;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+.menu-toggle {
+    display: none; /* Esconder em desktop */
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: var(--primary-color);
+}
+
+/* Botões */
+.btn {
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.2s;
+    display: inline-block;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--light-text);
+    border: 2px solid var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-color);
+    color: var(--light-text);
+    transform: translateY(-2px);
+}
+
+/* Seção Hero */
+.hero {
+    background-color: #eaf4ff; /* Fundo leve para o hero */
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+    padding: 100px 0;
+}
+
+.hero-content h2 {
+    font-size: 3em;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.hero-content p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+.hero-actions a {
+    margin: 0 10px;
+}
+
+/* Seções Padrão */
+h3 {
+    text-align: center;
+    font-size: 2.2em;
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 1.1em;
+    margin-bottom: 40px;
+    color: #666;
+}
+
+/* Seção Sobre */
+.about {
+    background-color: var(--light-bg);
+    text-align: center;
+}
+
+.about p {
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+.stats-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    padding: 20px;
+    text-align: center;
+    flex: 1 1 200px;
+    max-width: 250px;
+}
+
+.stat-item i {
+    font-size: 2.5em;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+}
+
+.stat-item h4 {
+    font-size: 2em;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+/* Seção Serviços */
+.services {
+    background-color: #eaf4ff;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background-color: var(--light-bg);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.service-card i {
+    font-size: 2.5em;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.service-card h4 {
+    font-size: 1.4em;
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+/* Seção Vantagens */
+.features {
+    background-color: var(--light-bg);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.feature-item {
+    text-align: center;
+    padding: 20px;
+    border-left: 4px solid var(--primary-color);
+    border-radius: 4px;
+    background-color: #f9f9f9;
+}
+
+.feature-item i {
+    font-size: 2em;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.feature-item h4 {
+    color: var(--secondary-color);
+    margin-bottom: 5px;
+}
+
+/* Seção Contato */
+.contact {
+    background-color: #eaf4ff;
+}
+
+.contact-grid {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.contact-info, .contact-form {
+    background-color: var(--light-bg);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    flex: 1;
+    min-width: 300px;
+}
+
+.contact-info h4, .contact-form h4 {
+    font-size: 1.5em;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.contact-info p {
+    margin-bottom: 15px;
+}
+
+.contact-info i {
+    color: var(--accent-color);
+    margin-right: 10px;
+}
+
+.contact-info a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+/* Formulário de Contato */
+.contact-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.contact-form input, .contact-form textarea, .contact-form select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit;
+}
+
+.contact-form button {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+}
+
+.social-links {
+    margin-top: 20px;
+}
+
+.social-icon {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    border-radius: 50%;
+    color: var(--light-text);
+    margin-right: 10px;
+    font-size: 1.2em;
+    transition: opacity 0.3s;
+}
+
+.social-icon.whatsapp {
+    background-color: #25d366;
+}
+
+.social-icon.email {
+    background-color: #dc3545; /* Vermelho/Email */
+}
+
+.social-icon:hover {
+    opacity: 0.8;
+}
+
+/* Rodapé */
+footer {
+    background-color: var(--secondary-color);
+    color: var(--light-text);
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.9em;
+}
+
+footer p {
+    margin-bottom: 5px;
+}
+
+
+/* Media Queries (Responsividade) */
+@media (max-width: 992px) {
+    .services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    /* Menu Mobile */
+    nav {
+        display: none;
+        position: absolute;
+        top: 60px; /* Altura do header */
+        left: 0;
+        right: 0;
+        background-color: var(--light-bg);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    nav.active {
+        display: block;
+    }
+
+    nav ul {
+        flex-direction: column;
+        padding: 10px 0;
+    }
+
+    nav ul li a {
+        padding: 15px 20px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .hero-content h2 {
+        font-size: 2.5em;
+    }
+    
+    .hero {
+        padding: 80px 0;
+    }
+
+    h3 {
+        font-size: 1.8em;
+    }
+
+    .contact-grid {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-content h2 {
+        font-size: 2em;
+    }
+
+    .hero-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .hero-actions a {
+        margin: 0;
+    }
+
+    .stats-grid {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+</style>
+<body>
+
+    <header>
+        <div class="container">
+            <h1 class="logo">Conrado Despachante</h1>
+            <nav id="nav-menu">
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#vantagens">Vantagens</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" aria-label="Abrir Menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Agilidade e Segurança para seus Documentos</h2>
+                <p>Serviços de despachante documentalista com qualidade, rapidez e transparência em Porto Seguro, BA.</p>
+                <div class="hero-actions">
+                    <a href="#contato" class="btn btn-primary">Solicitar Orçamento</a>
+                    <a href="#servicos" class="btn btn-secondary">Conhecer Serviços</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="about">
+        <div class="container">
+            <h3>Sobre o Conrado Despachante</h3>
+            <p>O **Conrado Despachante**, de CNPJ **53.183.999/0001-18**, foi fundado em 13/12/2023 na cidade de Porto Seguro, Bahia, sob a razão social **Pedro Conrado de Souza Junior**.</p>
+            <p>Nosso objetivo é oferecer soluções ágeis e eficientes para todas as suas necessidades documentais, garantindo segurança, transparência e comodidade em todos os serviços prestados. A atividade principal é **Preparação de documentos e serviços especializados de apoio administrativo**.</p>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <i class="fas fa-file-invoice"></i>
+                    <h4>+500</h4>
+                    <p>Documentos Entregues</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-handshake"></i>
+                    <h4>100%</h4>
+                    <p>Clientes Satisfeitos</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-clock"></i>
+                    <h4>24h</h4>
+                    <p>Atendimento Rápido</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>1 ano</h4>
+                    <p>No Mercado</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicos" class="services">
+        <div class="container">
+            <h3>Nossos Serviços</h3>
+            <p class="section-subtitle">Oferecemos uma gama completa de serviços para facilitar sua vida.</p>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-car"></i>
+                    <h4>Documentação Veicular</h4>
+                    <p>Licenciamento, transferência, emplacamento, alteração de características e mais.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-id-card"></i>
+                    <h4>CNH e Renach</h4>
+                    <p>Primeira habilitação, renovação, segunda via, mudança de categoria e mais.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-user-circle"></i>
+                    <h4>Documentos Pessoais</h4>
+                    <p>RG, CPF, certidões, passaporte, carteira de trabalho e outros documentos.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-building"></i>
+                    <h4>Documentos Empresariais</h4>
+                    <p>Abertura, alteração e baixa de empresas, alvarás, inscrições municipais.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-home"></i>
+                    <h4>Documentos Imobiliários</h4>
+                    <p>ITBI, matrícula de imóvel, certidões cartoriais, usucapião e regularização.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-tools"></i>
+                    <h4>Serviços Diversos</h4>
+                    <p>Procurações, autenticações, reconhecimento de firma e outros serviços.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="vantagens" class="features">
+        <div class="container">
+            <h3>Por que Escolher o Conrado Despachante?</h3>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fas fa-rocket"></i>
+                    <h4>Agilidade</h4>
+                    <p>Processos otimizados para resolver suas pendências no menor tempo possível.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Segurança</h4>
+                    <p>Todos os documentos são tratados com a máxima confidencialidade e cuidado.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-eye"></i>
+                    <h4>Transparência</h4>
+                    <p>Orçamentos claros, sem surpresas. Você sabe exatamente o que está pagando.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-headset"></i>
+                    <h4>Atendimento Personalizado</h4>
+                    <p>Soluções específicas para suas necessidades e suporte contínuo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="contact">
+        <div class="container">
+            <h3>Entre em Contato</h3>
+            <p class="section-subtitle">Estamos à disposição para esclarecer suas dúvidas e oferecer a melhor solução.</p>
+            
+            <div class="contact-grid">
+                
+                <div class="contact-info">
+                    <h4>Informações de Contato</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> **Endereço:** Rua Jose Ribeiro de Almeida, 133 - Casa A, Parque João Carlos 2 - Sede, Porto Seguro - BA, CEP: 45810-000</p>
+                    <p><i class="fas fa-phone"></i> **Telefone Fixo:** (73) 3288-1277</p>
+                    <p><i class="fab fa-whatsapp"></i> **WhatsApp:** <a href="https://wa.me/5573998727474" target="_blank">(73) 99872-7474</a></p>
+                    <p><i class="fas fa-envelope"></i> **E-mail:** <a href="mailto:pedro.velosocontabilidade@gmail.com">pedro.velosocontabilidade@gmail.com</a></p>
+                    
+                    <div class="social-links">
+                        <a href="https://wa.me/5573998727474" class="social-icon whatsapp" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="mailto:pedro.velosocontabilidade@gmail.com" class="social-icon email" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h4>Solicite um Orçamento</h4>
+                    <form action="URL_DE_PROCESSAMENTO" method="POST">
+                        <label for="nome">Nome:</label>
+                        <input type="text" id="nome" name="nome" required>
+
+                        <label for="email">E-mail:</label>
+                        <input type="email" id="email" name="email" required>
+
+                        <label for="servico">Serviço Desejado:</label>
+                        <select id="servico" name="servico" required>
+                            <option value="">Selecione o serviço</option>
+                            <option value="veicular">Documentação Veicular</option>
+                            <option value="cnh">CNH e Renach</option>
+                            <option value="pessoal">Documentos Pessoais</option>
+                            <option value="empresarial">Documentos Empresariais</option>
+                            <option value="imobiliario">Documentos Imobiliários</option>
+                            <option value="outros">Outros Serviços</option>
+                        </select>
+
+                        <label for="mensagem">Detalhes:</label>
+                        <textarea id="mensagem" name="mensagem" rows="4" required></textarea>
+
+                        <button type="submit" class="btn btn-primary">Enviar Orçamento</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Conrado Despachante. Todos os direitos reservados. | CNPJ: 53.183.999/0001-18</p>
+            <p>Desenvolvido com o objetivo de promover agilidade e segurança documental.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.getElementById('nav-menu').classList.toggle('active');
+        });
+
+        // Fechar menu ao clicar em um link (mobile)
+        document.querySelectorAll('#nav-menu a').forEach(item => {
+            item.addEventListener('click', () => {
+                document.getElementById('nav-menu').classList.remove('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
